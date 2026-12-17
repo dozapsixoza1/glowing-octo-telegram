@@ -49,6 +49,12 @@ jobs:
           export/android/java_sdk_path = "$JAVA_HOME"
           export/android/debug_keystore = "$HOME/.android/debug.keystore"
           EOF
+          echo "=== Verify SDK packages ==="
+          ls -la "$ANDROID_HOME/cmdline-tools" "$ANDROID_HOME/ndk" "$ANDROID_HOME/cmake" "$ANDROID_HOME/platforms/android-34" "$ANDROID_HOME/build-tools/34.0.0"
+          echo "=== Godot editor settings ==="
+          cat "$HOME/.config/godot/editor_settings-4.4.tres"
+          echo "=== Android export preset ==="
+          cat export_presets.cfg
           sed -i "s|keystore/debug=\"\"|keystore/debug=\"$HOME/.android/debug.keystore\"|" export_presets.cfg
           echo "Android SDK: $ANDROID_HOME"
           echo "Java SDK: $JAVA_HOME"
